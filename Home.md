@@ -7,7 +7,7 @@
 > >
 > > - [Initial task breakdown](Tasks.md#tasks)
 > >
-> > - System design (both high level and low level)
+> > - [System design (both high level and low level)](SD.md)
 >
 > The code challenge project repositories are -
 > > [System design wiki](https://github.com/tmukammel/techvatsol-code-chal-be.wiki.git)
