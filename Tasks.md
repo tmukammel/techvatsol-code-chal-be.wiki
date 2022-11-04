@@ -4,8 +4,8 @@
 | --- | --- | --- | --- | --- |
 | TRUE | - | Requirement | Understanding and defining in technical terms | 11/04 — 09:30 - 11:00 |
 | TRUE | - | Github Repos | Frontend and Backend repos | 11/04 — 09:30 - 11:00 |
-| TRUE | - | Tasks | Breakdown and project planning | 11/04 — 14:30 - 14:40 |
-| TRUE | - | System design | High level system design | 11/04 — 14:30 - 14:40 |
+| TRUE | - | Tasks | Breakdown and project planning | 11/04 — 14:30 - 15:10 |
+| TRUE | - | System design | High level system design | 11/04 — 14:30 - 15:10 |
 |  | Backend | System design | Low level system design - project arc |  |
 |  | Backend | System design | Low level system design - folder structure |  |
 |  | Frontend | System design | Low level system design - project arc |  |
