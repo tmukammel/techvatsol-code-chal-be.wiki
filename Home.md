@@ -5,7 +5,7 @@
 > This wiki contains information about technovative solutions code challenge project -
 > > - [Requirement understanding](#requirement-understanding)
 > >
-> > - Initial task breakdown
+> > - [Initial task breakdown](Tasks.md#tasks)
 > >
 > > - System design (both high level and low level)
 >
@@ -94,11 +94,3 @@
 |NAME|LOCATION|TIME|ACTION|
 |:--|:--|:--|:--|
 |Coding challenge|Dhaka|Nov 04, 2022 - 03:35:53 UTC|Edit Delete|
-## Tasks
-
-- [ ] Decoupled frontend and backend architecture.
-- [ ] Decoupled frontend and backend project and code repos.
-- [ ] Backend high level system design
-- [ ] Backend low level system design
-- [ ] Frontend high level system design
-- [ ] Frontend low level system design
