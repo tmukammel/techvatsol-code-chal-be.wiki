@@ -24,7 +24,7 @@
     1.  Node.js as backend server
     2.  Express as RESTful API framework
     3.  Sequelize as database ORM
-    4.  sequelize-query as RESTful `GET` APIs query translation
+    4.  sequelize-query as RESTful `GET` APIs query translator
 5.  Database
     1.  MySQL
 6.  High level system design
