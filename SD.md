@@ -17,14 +17,14 @@
    2. Backend
    3. Database
 3. Frontend technologies
-        1.  React.js
-        2.  MaterialUI
-        3.  Axios
+     1.  React.js
+     2.  MaterialUI
+     3.  Axios
 4.  Backend technologies
-        1.  Node.js as backend server
-        2.  Express as RESTful API framework
-        3.  Sequelize as database ORM
-        4.  sequelize-query as RESTful `GET` APIs query translation
+    1.  Node.js as backend server
+    2.  Express as RESTful API framework
+    3.  Sequelize as database ORM
+    4.  sequelize-query as RESTful `GET` APIs query translation
 5.  Database
     1.  MySQL
 6.  High level system design
