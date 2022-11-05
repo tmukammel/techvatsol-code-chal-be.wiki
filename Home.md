@@ -21,8 +21,8 @@
 ### Backend
 
 - Resource based RESTful API design for a *single* data model `event`
-- The event model is `name (String)`, `location (String)`, `date (Date Time)`
-  - Date Time is in UTC (local time is not considered)
+- The `event` model is `name (String)`, `location (String)`, `date (Date Time)`
+  - Date Time is in UTC
 - Required HTTP verbs for the `event` model are
   - Retrieve a single item (GET)
   - Retrieve a list of items (GET)
@@ -31,7 +31,7 @@
   - Delete an item (DELETE)
 - Data is persisted in RDB
 - There is only one query param requirement (for pagination) `page[number]` and `page[size]`
-- The max page size is not specified, but we are going to take that as 200 (configurable).
+- <u>The max page size is not specified</u>, but we are going to take that as 200 (configurable).
 
 ### Frontend
 
@@ -47,11 +47,11 @@
     - Next to page subtitle ending chars **(`- `)** is **Create** event button
       - **Create** event button click takes user to **Create an event** page
     - Table header is **Show *n* entries**, which have a dropdown to specify how many `events` to show per page in the list
-      - > It is specified in the req doc that user can set how many events to load per page.
-      - With just a dropdown that would be *limited* nuber of choices
-      - We are going to set the choices as - [5, 10, 20, 50, 100]
-      - It's not stated if the user page size choice needs to be preseved in the browser, but we are going to do that for good experience.
-      - It is not stated what is the maximum size of a page, but we are going to take that as 200 (configurable)
+      - It is specified in the req doc that user can <u>set how many</u> events to load per page.
+        - With just a dropdown that would be *<u>limited</u>* nuber of choices
+        - We are going to set the choices as - [5, 10, 20, 50, 100]
+      - <u>It's not stated</u> if the user page size choice needs to be preseved in the browser, but we are going to do that for good experience.
+      - <u>It is not stated</u> what is the maximum size of a page, but we are going to take that as 200 (configurable)
     - Each table row contatins - [see table](#list-of-events-table)
       -  `event` -
          -   `name` as **NAME**, 
@@ -61,7 +61,7 @@
         - `Edit`, `Delete`
           - as **ACTION**
           - **Edit** event button click shows **Create an event** page with edit mode
-            
+      
     - Table footer is
       - **Showing *n* to *m* of *T* results**
       - For browsing pages
@@ -77,7 +77,7 @@
       - Date field as date-picker with format `dd/mm/yyyy hh:mm` for `event.date`
     - Action button
       - Button title is ***{action}*** (Create/Update)
-        - It is not stated that if `action` button should alert user about action success/fail after action is taken
+        - <u>It is not stated</u> that if `action` button should alert user about action success/fail after action is taken
           - We are going to use a simple alert to notify user of success/fail
           - After action is taken, we are going to disable action button until action response is received from server.
     - Create mode

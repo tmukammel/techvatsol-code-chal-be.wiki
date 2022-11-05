@@ -4,6 +4,8 @@
   - [High level](#high-level)
   - [Low level](#low-level)
     - [Backend](#backend)
+      - [Project architecture](#project-architecture)
+      - [Folder structure](#folder-structure)
     - [Frontend](#frontend)
 
 ## High level
@@ -37,5 +39,46 @@ graph TD
 ## Low level
 
 ### Backend
+
+#### Project architecture
+
+```mermaid
+graph TD
+    A(Client request on a resource) 
+    -->|HTTP| B[Node express server] 
+    -->|Appropriate router| C[Express router]
+    -->D[Controller]
+    -->E[Service]
+    -->F[Model]
+```
+
+#### Folder structure
+
+```
+.
+├── app.ts
+├── configs
+│   └── app.config.ts
+│   └── db.config.ts
+│   └── index.ts
+├── controllers
+│   └── {Models}Controller.ts
+├── db
+│   ├── config
+│   │   └── config.js
+│   ├── migrations
+│   │   └── 20221104194956-{action}-{model}.js
+│   ├── models
+│   │   ├── {model}.js
+│   │   └── index.js
+│   └── seeders
+├── routes
+│   ├── api
+│   │   └── {models}.ts
+│   ├── index.ts
+│   └── urls.ts
+└── services
+    └── {models}.ts
+```
 
 ### Frontend
