@@ -1,6 +1,6 @@
 # Welcome to the techvatsol-code-chal-be wiki!
 
-> **Note:** although it is not required to write such a detailed wiki to work such a small project. But as a test I would like to present how I prefer a large scale project should be understood and planned to be done by the development team.
+> **Note:** although it is not required to write such a detailed wiki to work on such a small project. But as a test I would like to present how I prefer a large scale project should be understood and planned to be done by the development team, in a min scale.
 
 > This wiki contains information about technovative solutions code challenge project -
 > > - [Requirement understanding](#requirement-understanding)
@@ -12,9 +12,9 @@
 > The code challenge project repositories are -
 > > [System design wiki](https://github.com/tmukammel/techvatsol-code-chal-be.wiki.git)
 > >
-> > [Technovativesolutions code challenge backend](https://github.com/tmukammel/techsol-code-chal-be.git)
+> > [Technovativesolutions code challenge backend](https://github.com/tmukammel/techvatsol-code-chal-be.git)
 > >
-> > [Technovativesolutions code challenge frontend](https://github.com/tmukammel/techsol-code-chal-fe.git)
+> > [Technovativesolutions code challenge frontend](https://github.com/tmukammel/techvatsol-code-chal-fe.git)
 
 ## Requirement understanding
 

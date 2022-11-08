@@ -2,11 +2,18 @@
 
 - [System design](#system-design)
   - [High level](#high-level)
+    - [Other non-functional (non-behvioral) requirements](#other-non-functional-non-behvioral-requirements)
   - [Low level](#low-level)
     - [Backend](#backend)
+      - [Functional requirements overview](#functional-requirements-overview)
       - [Project architecture](#project-architecture)
       - [Folder structure](#folder-structure)
+      - [Non-functional (Non-behvioral) requirements](#non-functional-non-behvioral-requirements)
     - [Frontend](#frontend)
+      - [Functional requirements overview](#functional-requirements-overview-1)
+      - [Not mentioned functional requirements](#not-mentioned-functional-requirements)
+      - [Project architecture](#project-architecture-1)
+      - [Folder structure](#folder-structure-1)
 
 ## High level
 
@@ -36,9 +43,30 @@ graph TD
     A[Client App] <--> B[Backend server]<--> C[Database server]
 ```
 
+### Other non-functional (non-behvioral) requirements
+
+| SL   | Status | About           | Task                                                         | Comment           |
+| ---- | ------ | --------------- | ------------------------------------------------------------ | ----------------- |
+| 1    |        | Estimations     | Back of the envelope estimations                             | No reference data |
+| 2    |        | Portability     | Docker                                                       |                   |
+| 3    |        | Security        |                                                              |                   |
+| 4    |        | Maintainability |                                                              |                   |
+| 5    |        | Reliability     |                                                              |                   |
+| 6    |        | Scalability     | Vertical scaling (PM2) > Horizontal scaling (multiple server) |                   |
+| 7    |        | Performance     |                                                              |                   |
+| 8    |        | Reusability     |                                                              |                   |
+| 9    |        | Flexibility     |                                                              |                   |
+
 ## Low level
 
 ### Backend
+
+#### Functional requirements overview
+
+1. RESTful API web server
+2. Events CRUD
+   1. Events GET list has pagination function
+3. Persistant RDB storage
 
 #### Project architecture
 
@@ -67,7 +95,7 @@ graph TD
 │   ├── config
 │   │   └── config.js
 │   ├── migrations
-│   │   └── 20221104194956-{action}-{model}.js
+│   │   └── {timestamp}-{action}-{model}.js
 │   ├── models
 │   │   ├── {model}.js
 │   │   └── index.js
@@ -81,4 +109,86 @@ graph TD
     └── {models}.ts
 ```
 
+#### Non-functional (Non-behvioral) requirements
+
+| SL   | Status | Taks                                                         | Comment                                                      |
+| ---- | ------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| 1    | ✅      | Max page size                                                | Managed by pkg sequelize-query                               |
+| 3    | ❌      | Unit tests                                                   | No specific business func except CRUD, so decided not to write unit tests. |
+| 4    | ❌      | Use depnedency injection to pass DB instance to service layer | Good TODO                                                    |
+| 5    | ❌      | Request validation                                           |                                                              |
+| 6    | ❌      | Consistant human readable error response in API              |                                                              |
+| 7    | ❌      | Manage different time zones                                  |                                                              |
+
 ### Frontend
+
+#### Functional requirements overview
+
+1. User can see list of events
+2. User can paginate through list of events
+3. User can set number of displayed events per page
+4. User can see *n* to *m* events that are being displayed of *T* total events
+5. User can create new events with Name, Location, Date
+6. User can edit old events
+
+#### Not mentioned functional requirements
+
+| SL   | Status | Taks                                                   | Comment |
+| ---- | ------ | ------------------------------------------------------ | ------- |
+| 1    | ✅      | Form validation                                        |         |
+| 3    | ❌      | Store selected page size in browser as user preference |         |
+| 4    | ✅      | Max page size is 100                                   |         |
+| 5    | ✅      | Alert of event edit/create success/fail                |         |
+| 6    | ❌      | On return to list update list                          |         |
+| 7    | ❌      | Manage different time zones                            |         |
+
+#### Project architecture
+
+```mermaid
+graph TD
+    A[Components] -->|combine to form| B[Pages]
+    B --> |get data from| C[Services]
+    C-->|call| D[REST APIs]
+    B --> |read config from| E[configs]
+```
+
+#### Folder structure
+
+```
+.
+├── App.test.tsx
+├── App.tsx
+├── config
+│   ├── env.ts
+│   ├── index.ts
+│   ├── pagesize.config.ts
+│   ├── text.config.ts
+│   └── theme.config.ts
+├── http
+│   ├── events.ts
+│   ├── http.ts
+│   ├── response.ts
+│   └── urls.ts
+├── index.css
+├── index.tsx
+├── react-app-env.d.ts
+├── services
+│   └── events.ts
+├── setupTests.ts
+├── themes
+│   ├── main.theme.ts
+│   └── main.theme.types.ts
+└── views
+    ├── components
+    │   ├── background.component.tsx
+    │   ├── basic-table.component.tsx
+    │   ├── date-input-field.component.tsx
+    │   ├── event-edit-form.component.tsx
+    │   ├── header.component.tsx
+    │   ├── input-field.component.tsx
+    │   └── page-content.component.tsx
+    └── pages
+        ├── events.edit.page.tsx
+        └── events.list.page.tsx
+```
+
