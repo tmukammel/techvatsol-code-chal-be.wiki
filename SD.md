@@ -2,13 +2,13 @@
 
 - [System design](#system-design)
   - [High level](#high-level)
-    - [Other non-functional (non-behvioral) requirements](#other-non-functional-non-behvioral-requirements)
   - [Low level](#low-level)
     - [Backend](#backend)
       - [Functional requirements overview](#functional-requirements-overview)
       - [Project architecture](#project-architecture)
       - [Folder structure](#folder-structure)
       - [Non-functional (Non-behvioral) requirements](#non-functional-non-behvioral-requirements)
+    - [Other non-functional (non-behvioral) requirements](#other-non-functional-non-behvioral-requirements)
     - [Frontend](#frontend)
       - [Functional requirements overview](#functional-requirements-overview-1)
       - [Not mentioned functional requirements](#not-mentioned-functional-requirements)
@@ -42,20 +42,6 @@
 graph TD
     A[Client App] <--> B[Backend server]<--> C[Database server]
 ```
-
-### Other non-functional (non-behvioral) requirements
-
-| SL   | Status | About           | Task                                                         | Comment           |
-| ---- | ------ | --------------- | ------------------------------------------------------------ | ----------------- |
-| 1    |        | Estimations     | Back of the envelope estimations                             | No reference data |
-| 2    |        | Portability     | Docker                                                       |                   |
-| 3    |        | Security        |                                                              |                   |
-| 4    |        | Maintainability |                                                              |                   |
-| 5    |        | Reliability     |                                                              |                   |
-| 6    |        | Scalability     | Vertical scaling (PM2) > Horizontal scaling (multiple server) |                   |
-| 7    |        | Performance     |                                                              |                   |
-| 8    |        | Reusability     |                                                              |                   |
-| 9    |        | Flexibility     |                                                              |                   |
 
 ## Low level
 
@@ -115,10 +101,25 @@ graph TD
 | ---- | ------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | ✅      | Max page size                                                | Managed by pkg sequelize-query                               |
 | 3    | ❌      | Unit tests                                                   | No specific business func except CRUD, so decided not to write unit tests. |
-| 4    | ❌      | Use depnedency injection to pass DB instance to service layer | Good TODO                                                    |
+| 4    | ❌      | Use depnedency injection to pass DB instance to service layer instead of importing | Good for reusability and reduces coupling                    |
 | 5    | ❌      | Request validation                                           |                                                              |
 | 6    | ❌      | Consistant human readable error response in API              |                                                              |
 | 7    | ❌      | Manage different time zones                                  |                                                              |
+
+#### Other non-functional (non-behvioral) requirements
+
+| SL   | Status | About           | Task                             | Comment                                                      |
+| ---- | ------ | --------------- | -------------------------------- | ------------------------------------------------------------ |
+| 1    |        | Estimations     | Back of the envelope estimations | No reference data                                            |
+| 2    |        | Portability     | Docker                           | Would be good                                                |
+| 3    |        | Security        |                                  |                                                              |
+| 4    |        | Maintainability |                                  |                                                              |
+| 5    |        | Reliability     |                                  |                                                              |
+| 6    |        | Scalability     |                                  | Vertical scaling (PM2) > Horizontal scaling (multiple server) |
+| 7    |        | Performance     |                                  | Monitoring                                                   |
+| 8    |        | Reusability     |                                  | API Controller classes are redundent!                        |
+| 9    |        | Flexibility     |                                  |                                                              |
+
 
 ### Frontend
 
@@ -141,6 +142,7 @@ graph TD
 | 5    | ✅      | Alert of event edit/create success/fail                |         |
 | 6    | ❌      | On return to list update list                          |         |
 | 7    | ❌      | Manage different time zones                            |         |
+| 8    | ❌      | Unit tests                                             |         |
 
 #### Project architecture
 

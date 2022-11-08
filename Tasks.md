@@ -1,5 +1,23 @@
 # Tasks
 
+### Comments
+
+Below is a breakdown of a very rough calculation of man hr I used to develop different parts of the project.
+
+As I have no regorous prior experience with developing frontend UI desings (although I've worked on mobile UI desings for long), I was stumbling on
+
+1. How to position components
+2. How to make the UI somewhat responsive (at least for browser)
+3. What are the latest React.js practices
+4. I can only remember a bit about MUI UI framework as last two of my projects under me were done using MUI.
+
+In total it took me around
+
+1. **6 hrs** for the backend
+2. **~25 hrs** for the frontend
+
+
+
 | Done | End | Major | Minor | Date Time |
 | --- | --- | --- | --- | --- |
 | TRUE | - | Requirement | Understanding and defining in technical terms | 11/04 — 0.5hr |
