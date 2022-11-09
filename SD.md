@@ -100,11 +100,11 @@ graph TD
 | SL   | Status | Taks                                                         | Comment                                                      |
 | ---- | ------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | ✅      | Max page size                                                | Managed by pkg sequelize-query                               |
-| 3    | ❌      | Unit tests                                                   | No specific business func except CRUD, so decided not to write unit tests. |
-| 4    | ❌      | Use depnedency injection to pass DB instance to service layer instead of importing | Good for reusability and reduces coupling                    |
-| 5    | ✅      | Request validation                                           | Simple validation. Name should be min 5 chars. Location should be min 7 chars. Date should be in valid format. |
-| 6    | ❌      | Consistant human readable error response in API              |                                                              |
-| 7    | ❌      | Manage different time zones                                  |                                                              |
+| 2    | ❌      | Unit tests                                                   | No specific business func except CRUD, so decided not to write unit tests. |
+| 3    | ❌      | Use depnedency injection to pass DB instance to service layer instead of importing | Good for reusability and reduces coupling                    |
+| 4    | ✅      | Request validation                                           | Simple validation. Name should be min 5 chars. Location should be min 7 chars. Date should be in valid format. |
+| 5    | ❌      | Consistant human readable error response in API              |                                                              |
+| 6    | ❌      | Manage different time zones                                  |                                                              |
 
 #### Other non-functional (non-behvioral) requirement thoughts
 
@@ -112,13 +112,13 @@ graph TD
 | ---- | ------ | --------------- | --------------------------------------------------- | ------------------------------------------------------------ |
 | 1    | ❌      | Estimations     | Back of the envelope estimations                    | No reference data                                            |
 | 2    | ❌      | Portability     | Docker                                              | Would be good                                                |
-| 3    | ❌      | Security        |                                                     |                                                              |
-| 4    | ❌      | Maintainability |                                                     |                                                              |
-| 5    | ❌      | Reliability     |                                                     |                                                              |
+| 3    | ❌      | Security        |                                                     | Not considered                                               |
+| 4    | ❌      | Maintainability |                                                     | None                                                         |
+| 5    | ❌      | Reliability     |                                                     | None                                                         |
 | 6    | ✅      | Scalability     | Stateless API                                       | Vertical scaling (PM2) > Horizontal scaling (multiple server) |
-| 7    | ❌      | Performance     |                                                     | Monitoring                                                   |
+| 7    | ❌      | Performance     |                                                     | Performance monitoring tools                                 |
 | 8    | ❌      | Reusability     | Create controller obj(s) from base controller class | API Controller classes are redundent!                        |
-| 9    | ❌      | Flexibility     |                                                     |                                                              |
+| 9    | ✅      | Flexibility     | Consider the basic project architecture             | Somewhat                                                     |
 
 
 ### Frontend
@@ -134,15 +134,17 @@ graph TD
 
 #### Assumed other possible functional requirements
 
-| SL   | Status | Taks                                                   | Comment |
-| ---- | ------ | ------------------------------------------------------ | ------- |
-| 1    | ❌      | Form validation                                        |         |
-| 3    | ❌      | Store selected page size in browser as user preference |         |
-| 4    | ✅      | Max page size is 100                                   |         |
-| 5    | ✅      | Alert of event edit/create success/fail                |         |
-| 6    | ❌      | On return to list update list                          |         |
-| 7    | ❌      | Manage different time zones                            |         |
-| 8    | ❌      | Unit tests                                             |         |
+| SL   | Status | Taks                                                         | Comment |
+| ---- | ------ | ------------------------------------------------------------ | ------- |
+| 1    | ❌      | Form validation                                              |         |
+| 2    | ✅      | UI theme configuration from config file                      |         |
+| 3    | ❌      | Store selected page size in browser as user preference       |         |
+| 4    | ✅      | Max page size is 100                                         |         |
+| 5    | ✅      | Alert of event edit/create success/fail                      |         |
+| 6    | ❌      | On return to list update list                                |         |
+| 7    | ❌      | Manage different time zones                                  |         |
+| 8    | ❌      | Unit tests                                                   |         |
+| 9    | ❌      | Atomic components for constructing larger UI components (parts) |         |
 
 #### Project architecture
 
