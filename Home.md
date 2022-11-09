@@ -5,16 +5,16 @@
 > This wiki contains information about technovative solutions code challenge project -
 > > - [Requirement understanding](#requirement-understanding)
 > >
-> > - [Initial task breakdown](Tasks.md#tasks)
+> > - [Initial task breakdown](Tasks)
 > >
-> > - [System design (both high level and low level)](SD.md)
+> > - [System design (both high level and low level)](SD)
 >
 > The code challenge project repositories are -
-> > [System design wiki](https://github.com/tmukammel/techvatsol-code-chal-be.wiki.git)
+> > [System design wiki](https://github.com/tmukammel/techvatsol-code-chal-be/wiki)
 > >
-> > [Technovativesolutions code challenge backend](https://github.com/tmukammel/techvatsol-code-chal-be.git)
+> > [Technovativesolutions code challenge backend](https://github.com/tmukammel/techvatsol-code-chal-be)
 > >
-> > [Technovativesolutions code challenge frontend](https://github.com/tmukammel/techvatsol-code-chal-fe.git)
+> > [Technovativesolutions code challenge frontend](https://github.com/tmukammel/techvatsol-code-chal-fe)
 
 ## Requirement understanding
 
