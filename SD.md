@@ -47,7 +47,7 @@ graph TD
 
 ### Backend
 
-#### Functional requirements overview
+#### Stated functional requirements
 
 1. RESTful API web server
 2. Events CRUD
@@ -95,35 +95,35 @@ graph TD
     └── {models}.ts
 ```
 
-#### Non-functional (Non-behvioral) requirements
+#### Assumed other possible requirements
 
 | SL   | Status | Taks                                                         | Comment                                                      |
 | ---- | ------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | 1    | ✅      | Max page size                                                | Managed by pkg sequelize-query                               |
 | 3    | ❌      | Unit tests                                                   | No specific business func except CRUD, so decided not to write unit tests. |
 | 4    | ❌      | Use depnedency injection to pass DB instance to service layer instead of importing | Good for reusability and reduces coupling                    |
-| 5    | ❌      | Request validation                                           |                                                              |
+| 5    | ✅      | Request validation                                           | Simple validation. Name should be min 5 chars. Location should be min 7 chars. Date should be in valid format. |
 | 6    | ❌      | Consistant human readable error response in API              |                                                              |
 | 7    | ❌      | Manage different time zones                                  |                                                              |
 
-#### Other non-functional (non-behvioral) requirements
+#### Other non-functional (non-behvioral) requirement thoughts
 
-| SL   | Status | About           | Task                             | Comment                                                      |
-| ---- | ------ | --------------- | -------------------------------- | ------------------------------------------------------------ |
-| 1    |        | Estimations     | Back of the envelope estimations | No reference data                                            |
-| 2    |        | Portability     | Docker                           | Would be good                                                |
-| 3    |        | Security        |                                  |                                                              |
-| 4    |        | Maintainability |                                  |                                                              |
-| 5    |        | Reliability     |                                  |                                                              |
-| 6    |        | Scalability     |                                  | Vertical scaling (PM2) > Horizontal scaling (multiple server) |
-| 7    |        | Performance     |                                  | Monitoring                                                   |
-| 8    |        | Reusability     |                                  | API Controller classes are redundent!                        |
-| 9    |        | Flexibility     |                                  |                                                              |
+| SL   | Status | About           | Task                                                | Comment                                                      |
+| ---- | ------ | --------------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| 1    | ❌      | Estimations     | Back of the envelope estimations                    | No reference data                                            |
+| 2    | ❌      | Portability     | Docker                                              | Would be good                                                |
+| 3    | ❌      | Security        |                                                     |                                                              |
+| 4    | ❌      | Maintainability |                                                     |                                                              |
+| 5    | ❌      | Reliability     |                                                     |                                                              |
+| 6    | ✅      | Scalability     | Stateless API                                       | Vertical scaling (PM2) > Horizontal scaling (multiple server) |
+| 7    | ❌      | Performance     |                                                     | Monitoring                                                   |
+| 8    | ❌      | Reusability     | Create controller obj(s) from base controller class | API Controller classes are redundent!                        |
+| 9    | ❌      | Flexibility     |                                                     |                                                              |
 
 
 ### Frontend
 
-#### Functional requirements overview
+#### Stated functional requirements overview
 
 1. User can see list of events
 2. User can paginate through list of events
@@ -132,11 +132,11 @@ graph TD
 5. User can create new events with Name, Location, Date
 6. User can edit old events
 
-#### Not mentioned functional requirements
+#### Assumed other possible functional requirements
 
 | SL   | Status | Taks                                                   | Comment |
 | ---- | ------ | ------------------------------------------------------ | ------- |
-| 1    | ✅      | Form validation                                        |         |
+| 1    | ❌      | Form validation                                        |         |
 | 3    | ❌      | Store selected page size in browser as user preference |         |
 | 4    | ✅      | Max page size is 100                                   |         |
 | 5    | ✅      | Alert of event edit/create success/fail                |         |
